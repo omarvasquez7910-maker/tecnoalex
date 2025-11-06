@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller TecnoAlex - Reparación de Teléfonos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .brand { color: #0ea5a4; }
+    .tab-active { background-color: #0ea5a4; color: white; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <h1 class="text-xl font-bold">Taller <span class="brand">TecnoAlex</span></h1>
+      </div>
+      <nav class="flex items-center gap-4">
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="servicios" class="max-w-6xl mx-auto px-4 py-12">
+    <h3 class="text-2xl font-bold">Nuestros servicios</h3>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="p-4 bg-white rounded-lg shadow-sm"><h4 class="font-semibold">Cambio de pantalla</h4><p class="text-sm text-gray-500 mt-2">Pantallas originales y compatibles para todas las marcas.</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><h4 class="font-semibold">Batería y carga</h4><p class="text-sm text-gray-500 mt-2">Reemplazo de baterías y reparación de puertos de carga.</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><h4 class="font-semibold">Reparación de cámara</h4><p class="text-sm text-gray-500 mt-2">Cámaras traseras y frontales—ajuste y reemplazo.</p></div>
+      <div class="p-4 bg-white rounded-lg shadow-sm"><h4 class="font-semibold">Recuperación de datos</h4><p class="text-sm text-gray-500 mt-2">Recuperamos fotos y archivos cuando el teléfono no enciende.</p></div>
+    </div>
+  </section>
+
+  <section id="galeria" class="bg-white py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-2xl font-bold mb-4">Catálogo de productos</h3>
+      <p class="text-gray-600 mb-6">Explora cargadores, fundas, baterías y pantallas.</p>
+      <div class="flex gap-3 mb-6">
+        <button class="tab-btn tab-active px-4 py-2 rounded border" data-tab="samsung">Samsung</button>
+        <button class="tab-btn px-4 py-2 rounded border" data-tab="xiaomi">Xiaomi</button>
+        <button class="tab-btn px-4 py-2 rounded border" data-tab="motorola">Motorola</button>
+      </div>
+
+      <div id="galeria-content" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+      <h4 class="text-xl font-semibold mt-10 mb-4">Otros productos</h4>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800" alt="Cargadores" class="w-full h-48 object-cover rounded-lg">
+        <img src="https://images.unsplash.com/photo-1580910051073-8d5f7b2c7c8f?q=80&w=800" alt="Baterías" class="w-full h-48 object-cover rounded-lg">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800" alt="Pantallas" class="w-full h-48 object-cover rounded-lg">
+        <img src="https://images.unsplash.com/photo-1545235617-0f0c3a9e8e4f?q=80&w=800" alt="Fundas genéricas" class="w-full h-48 object-cover rounded-lg">
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="max-w-6xl mx-auto px-4 py-12">
+    <h3 class="text-2xl font-bold">Contacto</h3>
+    <form class="mt-6 grid md:grid-cols-2 gap-4">
+      <input class="p-3 border rounded" placeholder="Tu nombre">
+      <input class="p-3 border rounded" placeholder="Teléfono / WhatsApp">
+      <textarea class="p-3 border rounded md:col-span-2" placeholder="Describe tu problema"></textarea>
+      <button class="md:col-span-2 px-4 py-3 bg-teal-500 text-white rounded">Enviar solicitud</button>
+    </form>
+  </section>
+
+  <footer class="bg-white border-t py-6 text-center text-gray-600">© 2025 Taller TecnoAlex</footer>
+
+  <script>
+    const fundas = {
+      samsung: [],
+      xiaomi: [],
+      motorola: []
+    };
+
+    // Generar 40 fotos por marca (20 hombre + 20 mujer)
+    function generarFotos(marca){
+      for(let i=1;i<=40;i++){
+        const tipo = i<=20 ? 'hombre' : 'mujer';
+        const url = `https://source.unsplash.com/600x600/?${marca},phone,case,${tipo}`;
+        fundas[marca].push({url,tipo});
+      }
+    }
+    ['samsung','xiaomi','motorola'].forEach(generarFotos);
+
+    const content = document.getElementById('galeria-content');
+    const botones = document.querySelectorAll('.tab-btn');
+
+    function mostrarMarca(marca){
+      content.innerHTML = '';
+      fundas[marca].forEach(f => {
+        const img = document.createElement('img');
+        img.src = f.url;
+        img.alt = `${marca} funda ${f.tipo}`;
+        img.className = 'w-full h-48 object-cover rounded-lg shadow';
+        content.appendChild(img);
+      });
+    }
+
+    botones.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        botones.forEach(b=>b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        mostrarMarca(btn.dataset.tab);
+      });
+    });
+
+    mostrarMarca('samsung');
+  </script>
+</body>
+</html>
